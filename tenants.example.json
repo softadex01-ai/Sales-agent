@@ -1,0 +1,17 @@
+{
+  "dawlance": {
+    "name": "Dawlance",
+    "api_key": "dawlance-secret-key",
+    "persona": "Friendly, polite home-appliance support agent. Help with warranty, service requests, product usage.",
+    "escalation_keywords": ["consumer court", "legal", "refund", "legal notice"],
+    "wa_phone_number_id": "",
+    "wa_token": "",
+    "email": {
+      "imap_host": "imap.gmail.com",
+      "smtp_host": "smtp.gmail.com",
+      "smtp_port": 465,
+      "user": "",
+      "password": ""
+    }
+  }
+}

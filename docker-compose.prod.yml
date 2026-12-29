@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: support
+      POSTGRES_USER: support
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes:
+      - qdrantdata:/qdrant/storage
+    restart: unless-stopped
+
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      ENV: production
+      DATABASE_URL: postgresql://support:${POSTGRES_PASSWORD}@postgres:5432/support
+    depends_on:
+      - postgres
+      - qdrant
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  qdrantdata:
